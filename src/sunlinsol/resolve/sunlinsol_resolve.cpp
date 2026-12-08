@@ -251,7 +251,7 @@ int SUNLinSolReInit_ReSolve(SUNLinearSolver S, SUNMatrix A)
   /* Update the A matrix in the ReSolve SystemSolver object and force refactorization */
   SOLVER(S)->setMatrix(SUNMatrix_ReSolve_Matrix(A));
   FACTORIZED(S) = SUNFALSE;
-  
+
   return 0;
 }
 
@@ -295,12 +295,12 @@ int SUNLinSolSolve_ReSolve(SUNLinearSolver S, SUNMatrix A, N_Vector x,
   {
     LASTFLAG(S) = SUN_ERR_MEM_FAIL;
     return LASTFLAG(S);
-  } 
+  }
 
   /* Allocate data */
   vec_b.setData(b_host, ReSolve::memory::HOST);
   vec_x.setData(x_host, ReSolve::memory::HOST);
-  
+
   /* Allocate to DEVICE if necessary */
   if (RESOLVE_MEMSPACE(S) != ReSolve::memory::HOST)
   {

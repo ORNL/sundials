@@ -53,11 +53,11 @@
  * --------------------------------------------------------------------*/
 int main(int argc, char* argv[])
 {
-  int fails = 0;      /* counter for test failures  */
-  sunindextype N;     /* matrix columns, rows       */
-  SUNLinearSolver LS; /* linear solver object       */
-  SUNMatrix A, A_new, B, B_new, C, C_new;  /* test matrices              */
-  N_Vector x, x_new, y, y_new, b, b_new;   /* test vectors               */
+  int fails = 0;                          /* counter for test failures  */
+  sunindextype N;                         /* matrix columns, rows       */
+  SUNLinearSolver LS;                     /* linear solver object       */
+  SUNMatrix A, A_new, B, B_new, C, C_new; /* test matrices              */
+  N_Vector x, x_new, y, y_new, b, b_new;  /* test vectors               */
   sunrealtype *matdata, *matdata_new, *xdata, *xdata_new;
   int print_timing;
   sunindextype i, j, k;
@@ -104,12 +104,12 @@ int main(int argc, char* argv[])
   /* Fill matrices with uniform random data in [0,1/N] */
   for (k = 0; k < 5 * N; k++)
   {
-    i               = rand() % N;
-    j               = rand() % N;
-    matdata         = SUNDenseMatrix_Column(C, j);
-    matdata_new     = SUNDenseMatrix_Column(C_new, j);
-    matdata[i]      = (sunrealtype)rand() / (sunrealtype)RAND_MAX / N;
-    matdata_new[i]  = (sunrealtype)rand() / (sunrealtype)RAND_MAX / N;
+    i              = rand() % N;
+    j              = rand() % N;
+    matdata        = SUNDenseMatrix_Column(C, j);
+    matdata_new    = SUNDenseMatrix_Column(C_new, j);
+    matdata[i]     = (sunrealtype)rand() / (sunrealtype)RAND_MAX / N;
+    matdata_new[i] = (sunrealtype)rand() / (sunrealtype)RAND_MAX / N;
   }
 
   /* Add identity to matrices */
@@ -122,11 +122,11 @@ int main(int argc, char* argv[])
   }
 
   /* Fill x vectors with uniform random data in [0,1] */
-  xdata = N_VGetArrayPointer(x);
+  xdata     = N_VGetArrayPointer(x);
   xdata_new = N_VGetArrayPointer(x);
   for (i = 0; i < N; i++)
   {
-    xdata[i] = (sunrealtype)rand() / (sunrealtype)RAND_MAX;
+    xdata[i]     = (sunrealtype)rand() / (sunrealtype)RAND_MAX;
     xdata_new[i] = (sunrealtype)rand() / (sunrealtype)RAND_MAX;
   }
 
@@ -247,7 +247,7 @@ int main(int argc, char* argv[])
     SUNMatrix_ReSolve_IndexValues(A, ReSolve::memory::HOST);
   sunindextype* index_pointers =
     SUNMatrix_ReSolve_IndexPointers(A, ReSolve::memory::HOST);
-  
+
   sunrealtype* data_new = SUNMatrix_ReSolve_Data(A_new, ReSolve::memory::HOST);
   sunindextype* index_values_new =
     SUNMatrix_ReSolve_IndexValues(A_new, ReSolve::memory::HOST);
@@ -335,13 +335,14 @@ int main(int argc, char* argv[])
   // Run solve tests again
   fails += Test_SUNLinSolSetup(LS, A_new, 0);
 #ifdef SUNDIALS_RESOLVE_BACKENDS_CUDA
-  fails += Test_SUNLinSolSolve(LS, A_new, x_d_new, b_d_new, 1000 * SUN_UNIT_ROUNDOFF,
-                               SUNTRUE, 0);
+  fails += Test_SUNLinSolSolve(LS, A_new, x_d_new, b_d_new,
+                               1000 * SUN_UNIT_ROUNDOFF, SUNTRUE, 0);
 #elif defined(SUNDIALS_RESOLVE_BACKENDS_HIP)
-  fails += Test_SUNLinSolSolve(LS, A_new, x_d_new, b_d_new, 1000 * SUN_UNIT_ROUNDOFF,
-                               SUNTRUE, 0);
+  fails += Test_SUNLinSolSolve(LS, A_new, x_d_new, b_d_new,
+                               1000 * SUN_UNIT_ROUNDOFF, SUNTRUE, 0);
 #else
-  fails += Test_SUNLinSolSolve(LS, A_new, x_new, b_new, 1000 * SUN_UNIT_ROUNDOFF, SUNTRUE, 0);
+  fails += Test_SUNLinSolSolve(LS, A_new, x_new, b_new,
+                               1000 * SUN_UNIT_ROUNDOFF, SUNTRUE, 0);
 #endif
 
   /* Print result */
@@ -376,7 +377,8 @@ int main(int argc, char* argv[])
   N_VDestroy(b_new);
 
   /* Free device vectors if necessary */
-#if defined(SUNDIALS_RESOLVE_BACKENDS_CUDA) || defined(SUNDIALS_RESOLVE_BACKENDS_HIP)
+#if defined(SUNDIALS_RESOLVE_BACKENDS_CUDA) || \
+  defined(SUNDIALS_RESOLVE_BACKENDS_HIP)
   N_VDestroy(x_d);
   N_VDestroy(y_d);
   N_VDestroy(b_d);
