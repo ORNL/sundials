@@ -287,14 +287,35 @@ int SUNLinSolSolve_ReSolve(SUNLinearSolver S, SUNMatrix A, N_Vector x,
   ReSolve::vector::Vector vec_b(vec_length);
   ReSolve::vector::Vector vec_x(vec_length);
 
+  /* Check for NULL data in b or x */
+  sunrealtype* b_host = N_VGetArrayPointer(b);
+  sunrealtype* x_host = N_VGetArrayPointer(x);
+
+  if (b_host == NULL || x_host == NULL)
+  {
+    LASTFLAG(S) = SUN_ERR_MEM_FAIL;
+    return LASTFLAG(S);
+  } 
+
   /* Allocate data */
-  vec_b.setData(N_VGetArrayPointer(b), ReSolve::memory::HOST);
-  vec_x.setData(N_VGetArrayPointer(x), ReSolve::memory::HOST);
+  vec_b.setData(b_host, ReSolve::memory::HOST);
+  vec_x.setData(x_host, ReSolve::memory::HOST);
+  
   /* Allocate to DEVICE if necessary */
   if (RESOLVE_MEMSPACE(S) != ReSolve::memory::HOST)
   {
-    vec_b.setData(N_VGetDeviceArrayPointer(b), RESOLVE_MEMSPACE(S));
-    vec_x.setData(N_VGetDeviceArrayPointer(x), RESOLVE_MEMSPACE(S));
+    sunrealtype* b_dev = N_VGetDeviceArrayPointer(b);
+    sunrealtype* x_dev = N_VGetDeviceArrayPointer(x);
+
+    /* Check device vectors */
+    if (b_dev == NULL || x_dev == NULL)
+    {
+      LASTFLAG(S) = SUN_ERR_MEM_FAIL;
+      return LASTFLAG(S);
+    }
+
+    vec_b.setData(b_dev, RESOLVE_MEMSPACE(S));
+    vec_x.setData(x_dev, RESOLVE_MEMSPACE(S));
   }
 
   /* Solve for x */
