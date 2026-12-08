@@ -2183,7 +2183,7 @@ Optionally, a specific CUDA architecture can be set using `-D CMAKE_CUDA_ARCHITE
 
    Perform Re::Solve compatibility checks
 
-   Default: ``OFF``
+   Default: ``ON``
 
 
 .. _Installation.Options.SuperLU_DIST:
@@ -3754,7 +3754,7 @@ header file and link to the library given below.
    +--------------+----------------------------------------------+
    | Libraries    | ``libsundials_sunmatrixresolve.LIB``         |
    +--------------+----------------------------------------------+
-   | Headers      | ``sunmatrix/sunmatrix_resolve.h``            |
+   | Headers      | ``sunmatrix/sunmatrix_resolve.hpp``          |
    +--------------+----------------------------------------------+
    | CMake target | ``SUNDIALS::sunmatrixresolve``               |
    +--------------+----------------------------------------------+
@@ -4162,6 +4162,25 @@ the header file and link to the library given below.
    | Headers      | ``sunlinsol/sunlinsol_superlumt.h``          |
    +--------------+----------------------------------------------+
    | CMake target | ``SUNDIALS::sunlinsolsuperlumt``             |
+   +--------------+----------------------------------------------+
+
+.. _Installation.LibrariesAndHeaders.LinearSolver.ReSolve:
+
+Re::Solve
+""""""""""""
+
+To use the :ref:`Re\:\:Solve sparse SUNLinearSolver <SUNLinSol.ReSolve>`, include the
+header file and link to the library given below.
+
+.. table:: The sparse Re::Solve SUNLinearSolver library, header file, and CMake target
+   :align: center
+
+   +--------------+----------------------------------------------+
+   | Libraries    | ``libsundials_sunlinsolresolve.LIB``         |
+   +--------------+----------------------------------------------+
+   | Headers      | ``sunlinsol/sunlinsol_resolve.hpp``          |
+   +--------------+----------------------------------------------+
+   | CMake target | ``SUNDIALS::sunlinsolresolve``               |
    +--------------+----------------------------------------------+
 
 .. _Installation.LibrariesAndHeaders.NonlinearSolver:
