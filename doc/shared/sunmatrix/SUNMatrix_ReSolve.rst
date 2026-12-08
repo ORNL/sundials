@@ -29,7 +29,7 @@ More general information about sparse matrices can be found in the SUNMatrix_Spa
 described in :numref:`SUNMatrix.Sparse`.
 
 
-The header file to include when using this module is ``sunmatrix/sunmatrix_resolve.h``. 
+The header file to include when using this module is ``sunmatrix/sunmatrix_resolve.hpp``. 
 The installed library to link to is ``libsundials_sunmatrixresolve.lib`` where ``lib`` is 
 typically ``.so`` for shared libraries and ``.a`` for static libraries.
 
@@ -178,7 +178,7 @@ implementation specific functions:
 
    This function is used to sync data in the given memory space with the updated memory space.
 
-   The memory space other than the the given memory space must be up-to-date. Otherwise,
+   The memory space other than the given memory space must be up-to-date. Otherwise,
    the function will return an error. 
 
    **Arguments:**

@@ -138,6 +138,19 @@ In addition, the module provides the following user-callable routines:
       If successful, a ``SUNLinearSolver`` object. If *A* is
       incompatible then this routine will return ``NULL``. 
 
+.. cpp:function:: int SUNLinSolReInit_ReSolve(SUNLinearSolver S, SUNMatrix A)
+
+   This function sets a new A matrix for the Re::Solve SystemSolver object.
+   Refactorization for the new A matrix is forced when this function is called.
+   This should only be used when the sparsity pattern of A changes.
+
+   **Arguments:**
+      * *S* -- a SUNLinearSolver_ReSolve object
+      * *A* -- the new SUNMATRIX_RESOLVE matrix 
+
+   **Return value:**
+      If successful, returns 0. Otherwise, returns an error code.
+
 SUNLinearSolver_ReSolve Content
 -----------------------------------
 
