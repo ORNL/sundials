@@ -5,7 +5,7 @@
 
 **New Features and Enhancements**
 
-Added 4 examples demonstrating the functionality of the ReSolve solvers with IDA for the 
+Added 4 examples demonstrating the functionality of the Re::Solve solvers with IDA for the 
 heat equation problem and food web problem. Two versions for each example are available, 
 one which uses ReSolve to perform linear solves with either CPU, CUDA or HIP, and a 
 dedicated CUDA example which also implements certain functionality of the examples on GPU.
