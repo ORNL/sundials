@@ -2183,7 +2183,7 @@ Optionally, a specific CUDA architecture can be set using `-D CMAKE_CUDA_ARCHITE
 
    Perform Re::Solve compatibility checks
 
-   Default: ``ON``
+   Default: ``OFF``
 
 
 .. _Installation.Options.SuperLU_DIST:
