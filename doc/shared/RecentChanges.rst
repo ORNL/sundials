@@ -7,7 +7,7 @@
 
 Added 4 examples demonstrating the functionality of the Re::Solve solvers with IDA for the 
 heat equation problem and food web problem. Two versions for each example are available, 
-one which uses ReSolve to perform linear solves with either CPU, CUDA or HIP, and a 
+one which uses Re::Solve to perform linear solves with either CPU, CUDA or HIP, and a 
 dedicated CUDA example which also implements certain functionality of the examples on GPU.
 
 Added a interface SUNLinSol_ReSolve to use the solvers from the  Re::Solve library  (https://github.com/ORNL/ReSolve).
