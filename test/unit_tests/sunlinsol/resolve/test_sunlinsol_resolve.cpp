@@ -126,8 +126,8 @@ int main(int argc, char* argv[])
   xdata_new = N_VGetArrayPointer(x);
   for (i = 0; i < N; i++)
   {
-    xdata[i]     = (sunrealtype)rand() / (sunrealtype)RAND_MAX;
-    xdata_new[i] = (sunrealtype)rand() / (sunrealtype)RAND_MAX;
+    xdata[i]     = ((sunrealtype)rand()) / (sunrealtype)RAND_MAX;
+    xdata_new[i] = ((sunrealtype)rand()) / (sunrealtype)RAND_MAX;
   }
 
   /* Create sparse matrices from dense, and destroy B's */
@@ -386,14 +386,6 @@ int main(int argc, char* argv[])
   N_VDestroy(x_d_new);
   N_VDestroy(y_d_new);
   N_VDestroy(b_d_new);
-// #elif defined(SUNDIALS_RESOLVE_BACKENDS_HIP)
-//   N_VDestroy(x_d);
-//   N_VDestroy(y_d);
-//   N_VDestroy(b_d);
-
-//   N_VDestroy(x_d_new);
-//   N_VDestroy(y_d_new);
-//   N_VDestroy(b_d_new);
 #endif
 
   SUNContext_Free(&sunctx);
