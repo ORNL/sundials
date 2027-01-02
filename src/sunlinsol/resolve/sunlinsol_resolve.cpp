@@ -24,8 +24,6 @@
 #include <sunlinsol/sunlinsol_resolve.hpp>
 #include <sunmatrix/sunmatrix_resolve.hpp>
 #include "sundials_debug.h"
-
-#include "sundials_cli.h"
 #include "sundials_macros.h"
 
 #include <resolve/LinSolverDirect.hpp>
@@ -229,6 +227,34 @@ int SUNLinSolSetup_ReSolve(SUNLinearSolver S, SUNMatrix A)
   return SUN_SUCCESS;
 }
 
+/** 
+Function to reinitialize the solver with a new A matrix.
+**/
+int SUNLinSolReInit_ReSolve(SUNLinearSolver S, SUNMatrix A)
+{
+  /* Check for valid inputs */
+  if (S == NULL) { return SUN_ERR_ARG_CORRUPT; }
+
+  if ((A == NULL))
+  {
+    LASTFLAG(S) = SUN_ERR_ARG_CORRUPT;
+    return SUN_ERR_ARG_CORRUPT;
+  }
+
+  /* Ensure that A is a ReSolve matrix */
+  if (SUNMatGetID(A) != SUNMATRIX_RESOLVE)
+  {
+    LASTFLAG(S) = SUN_ERR_ARG_INCOMPATIBLE;
+    return SUN_ERR_ARG_INCOMPATIBLE;
+  }
+
+  /* Update the A matrix in the ReSolve SystemSolver object and force refactorization */
+  SOLVER(S)->setMatrix(SUNMatrix_ReSolve_Matrix(A));
+  FACTORIZED(S) = SUNFALSE;
+
+  return 0;
+}
+
 int SUNLinSolSolve_ReSolve(SUNLinearSolver S, SUNMatrix A, N_Vector x,
                            N_Vector b, sunrealtype tol)
 {
@@ -261,14 +287,35 @@ int SUNLinSolSolve_ReSolve(SUNLinearSolver S, SUNMatrix A, N_Vector x,
   ReSolve::vector::Vector vec_b(vec_length);
   ReSolve::vector::Vector vec_x(vec_length);
 
+  /* Check for NULL data in b or x */
+  sunrealtype* b_host = N_VGetArrayPointer(b);
+  sunrealtype* x_host = N_VGetArrayPointer(x);
+
+  if (b_host == NULL || x_host == NULL)
+  {
+    LASTFLAG(S) = SUN_ERR_MEM_FAIL;
+    return LASTFLAG(S);
+  }
+
   /* Allocate data */
-  vec_b.setData(N_VGetArrayPointer(b), ReSolve::memory::HOST);
-  vec_x.setData(N_VGetArrayPointer(x), ReSolve::memory::HOST);
+  vec_b.setData(b_host, ReSolve::memory::HOST);
+  vec_x.setData(x_host, ReSolve::memory::HOST);
+
   /* Allocate to DEVICE if necessary */
   if (RESOLVE_MEMSPACE(S) != ReSolve::memory::HOST)
   {
-    vec_b.setData(N_VGetDeviceArrayPointer(b), RESOLVE_MEMSPACE(S));
-    vec_x.setData(N_VGetDeviceArrayPointer(x), RESOLVE_MEMSPACE(S));
+    sunrealtype* b_dev = N_VGetDeviceArrayPointer(b);
+    sunrealtype* x_dev = N_VGetDeviceArrayPointer(x);
+
+    /* Check device vectors */
+    if (b_dev == NULL || x_dev == NULL)
+    {
+      LASTFLAG(S) = SUN_ERR_MEM_FAIL;
+      return LASTFLAG(S);
+    }
+
+    vec_b.setData(b_dev, RESOLVE_MEMSPACE(S));
+    vec_x.setData(x_dev, RESOLVE_MEMSPACE(S));
   }
 
   /* Solve for x */
